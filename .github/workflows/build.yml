@@ -22,7 +22,7 @@ jobs:
             RMTweak.m RMHooks.m RMDownload.m \
             -o RMTweak.dylib
           codesign -f -s - RMTweak.dylib
-          cp RMTweak.dylib "$GITHUB_WORKSPACE/RMTweak.dylib"
+          if [ "$PWD" != "$GITHUB_WORKSPACE" ]; then cp RMTweak.dylib "$GITHUB_WORKSPACE/RMTweak.dylib"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: RMTweak-dylib
